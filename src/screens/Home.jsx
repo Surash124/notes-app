@@ -31,7 +31,7 @@ export default function Home() {
       <p>{error}</p>
       {notes.map(note => (
         <article key={note.id} onClick={() => setOpenNote(note)}>
-          <h2>{note.title || 'Untitled'}</h2>
+          <h2>{note.is_pinned && '📌 '}{note.title || 'Untitled'}</h2>
           <p>{new Date(note.updated_at).toLocaleDateString()} · {note.body.slice(0, 50)}</p>
         </article>
       ))}
